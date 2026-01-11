@@ -1,0 +1,352 @@
+
+:root {
+  /* cromático vivo */
+  --rosa:#ff4d6d;
+  --amarillo:#ffd43b;
+  --azul:#4dabf7;
+
+  /* pasteles editoriales */
+  --crema:#f8f7f4;
+  --salvia:#e5f2e4;
+  --melocoton:#ffe7d1;
+  --humo:#f3f3f3;
+
+  /* tipografías */
+  --display:'Playfair Display', serif;
+  --text:'Inter', sans-serif;
+
+  /* neutrales */
+  --negro:#1a1a1a;
+  --gris:#555;
+  --white:white;
+}
+
+html,body {
+  margin:0;
+  padding:0;
+  background:var(--crema);
+  font-family:var(--text);
+  color:var(--negro);
+}
+
+/* =========================
+   HERO
+   ========================= */
+
+.hero {
+  width:100%;
+  padding:40px 24px 80px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+
+/* díptico editorial */
+.hero-images {
+  display:flex;
+  gap:16px;
+  width:100%;
+}
+
+.hero-img {
+  flex:1;
+  background:var(--humo);
+  border:1px solid #ddd;
+  min-height:240px;
+  font-size:12px;
+  color:#555;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border-radius:4px;
+}
+
+.hero-content {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  max-width:520px;
+}
+
+.hero h1 {
+  font-family:var(--display);
+  font-size:32px;
+  line-height:1.15;
+  margin:0;
+  color:var(--negro);
+}
+
+.hero-sub {
+  font-size:15px;
+  line-height:1.35;
+  max-width:480px;
+  margin:0;
+  color:#333;
+}
+
+/* =========================
+   CTAs
+   ========================= */
+
+.hero-ctas {
+  display:flex;
+  gap:12px;
+  margin-top:4px;
+}
+
+.cta {
+  text-decoration:none;
+  padding:10px 16px;
+  border-radius:4px;
+  font-size:14px;
+  font-weight:500;
+  transition:0.25s ease;
+}
+
+/* institucional */
+.cta-inst {
+  background:var(--negro);
+  color:var(--white);
+}
+
+/* educativo */
+.cta-ed {
+  background:var(--azul);
+  color:var(--white);
+}
+
+.cta:hover {
+  opacity:0.85;
+}
+
+/* =========================
+   GESTO PICTÓRICO (web)
+   ========================= */
+
+.g-rosa, .g-amarillo, .g-azul {
+  position:absolute;
+  z-index:-1;
+  filter:blur(22px);
+  opacity:0.55;
+}
+
+.g-rosa { background:var(--rosa); width:160px; height:160px; top:-40px; left:-20px; border-radius:60%; }
+.g-amarillo { background:var(--amarillo); width:180px; height:180px; bottom:-60px; right:40px; border-radius:50%; }
+.g-azul { background:var(--azul); width:120px; height:120px; top:120px; right:-30px; border-radius:32px; }
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+/* tablet */
+@media (max-width:880px) {
+  .hero-images {
+    flex-direction:column;
+  }
+}
+
+/* mobile */
+@media (max-width:560px) {
+  .hero-sub { font-size:14px; }
+  .hero h1 { font-size:26px; }
+  .hero-ctas { flex-direction:column; }
+}
+
+
+/* =========================================================
+   SECTIONS (L2)
+   ========================================================= */
+
+.sec-title {
+  font-family:var(--display);
+  font-size:28px;
+  margin:0 0 18px 0;
+  color:var(--negro);
+}
+
+/* SOBRE */
+.sobre {
+  padding:60px 24px;
+  background:var(--crema);
+}
+
+.sobre-inner {
+  max-width:760px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  font-size:15px;
+  line-height:1.42;
+  color:#333;
+}
+
+/* SERVICIOS */
+.servicios {
+  padding:70px 24px 80px;
+  background:var(--melocoton);
+}
+
+.servicios-inner {
+  max-width:880px;
+  margin:0 auto;
+}
+
+.serv-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+}
+
+.serv-item h3 {
+  font-family:var(--display);
+  font-size:18px;
+  margin:0 0 6px;
+}
+
+.serv-item p {
+  margin:0;
+  font-size:14px;
+  line-height:1.38;
+  color:#333;
+}
+
+/* PORTFOLIO (parte 1) */
+.portfolio {
+  padding:80px 24px 100px;
+  background:var(--salvia);
+}
+
+.portfolio-inner {
+  max-width:980px;
+  margin:0 auto;
+}
+
+.port-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+
+.port-img {
+  background:var(--humo);
+  border:1px solid #ddd;
+  min-height:220px;
+  border-radius:4px;
+  font-size:12px;
+  color:#555;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.port-caption {
+  margin-top:6px;
+  font-size:12px;
+  color:#333;
+}
+
+/* RESPONSIVE */
+@media(max-width:880px) {
+  .serv-grid { grid-template-columns:repeat(2,1fr); }
+  .port-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:560px) {
+  .port-grid { grid-template-columns:1fr; }
+  .serv-grid { grid-template-columns:1fr; }
+}
+
+/* PROCESO */
+.proceso {
+  padding:90px 24px;
+  background:var(--white);
+}
+.proc-grid {
+  display:grid;
+  gap:24px;
+  grid-template-columns:repeat(5,1fr);
+}
+.proc-num {
+  font-family:var(--display);
+  color:var(--rosa);
+  font-size:22px;
+  margin-bottom:6px;
+}
+
+/* IMPACTO */
+.impacto {
+  padding:90px 24px;
+  background:var(--crema);
+}
+.imp-grid {
+  display:grid;
+  gap:24px;
+  grid-template-columns:repeat(5,1fr);
+}
+.imp-item h3 {
+  font-family:var(--display);
+  margin:0 0 4px;
+}
+
+/* MODALIDADES */
+.modalidades {
+  padding:100px 24px;
+  background:var(--salvia);
+}
+.mod-grid {
+  display:grid;
+  gap:24px;
+  grid-template-columns:repeat(4,1fr);
+}
+.mod-item h3 {
+  font-family:var(--display);
+  margin:0 0 4px;
+}
+
+/* FINANCIACIÓN */
+.financiacion {
+  padding:90px 24px;
+  background:var(--melocoton);
+}
+.fin-text {
+  max-width:720px;
+  font-size:14px;
+  line-height:1.4;
+}
+
+/* CONTACTO */
+.contacto {
+  padding:110px 24px 130px;
+  background:var(--crema);
+  text-align:center;
+}
+.contact-sub {
+  margin:0 0 20px;
+}
+.contact-ctas {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+}
+
+/* FOOTER */
+.footer {
+  padding:32px 24px;
+  font-size:12px;
+  background:var(--negro);
+  color:var(--white);
+  text-align:center;
+}
+
+/* RESPONSIVE */
+@media(max-width:880px) {
+  .proc-grid, .imp-grid, .mod-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:560px) {
+  .proc-grid, .imp-grid, .mod-grid { grid-template-columns:1fr; }
+}
+
